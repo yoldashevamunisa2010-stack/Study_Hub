@@ -1,0 +1,42 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17243b">
+    <meta name="description" content="StudyHub — o‘qish rejalari, kurslar, testlar va natijalarni bir joyda boshqarish platformasi.">
+    <title>{% block title %}StudyHub — o‘qishni rejalashtiring{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239b83e8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='38' font-weight='bold' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="app-wrapper">
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-icon">S</span><span>StudyHub</span></a>
+        <nav class="navigation" aria-label="Asosiy menyu">
+            <p class="nav-label">ASOSIY</p>
+            <a href="{% url 'home' %}" class="nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}" aria-label="Bosh sahifa"><span aria-hidden="true">⌂</span> Bosh sahifa</a>
+            <a href="{% url 'courses' %}" class="nav-item {% if request.resolver_match.url_name == 'courses' %}active{% endif %}" aria-label="Kurslar"><span aria-hidden="true">▤</span> Kurslar</a>
+            <a href="{% url 'library' %}" class="nav-item {% if request.resolver_match.url_name == 'library' %}active{% endif %}" aria-label="Kutubxona"><span aria-hidden="true">▣</span> Kutubxona</a>
+            <a href="{% url 'tests' %}" class="nav-item {% if request.resolver_match.url_name == 'tests' or request.resolver_match.url_name == 'take_quiz' %}active{% endif %}" aria-label="Testlar"><span aria-hidden="true">✓</span> Testlar</a>
+            <p class="nav-label">MENING O‘QISHIM</p>
+            <a href="{% url 'planner' %}" class="nav-item {% if request.resolver_match.url_name == 'planner' %}active{% endif %}" aria-label="Rejalarim"><span aria-hidden="true">▦</span> Rejalarim</a>
+            <a href="{% url 'progress' %}" class="nav-item {% if request.resolver_match.url_name == 'progress' %}active{% endif %}" aria-label="Statistikam"><span aria-hidden="true">◷</span> Statistikam</a>
+            <a href="{% url 'chat' %}" class="nav-item {% if request.resolver_match.url_name == 'chat' %}active{% endif %}" aria-label="Chat"><span aria-hidden="true">✉</span> Chat</a>
+        </nav>
+        <div class="sidebar-bottom"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Rang rejimini almashtirish">◐ <span>Qorong‘i rejim</span></button></div>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="welcome-label">BUGUN HAM BIR QADAM OLDINGA</p><h2>{% block heading %}Xush kelibsiz!{% endblock %}</h2></div>
+            <div class="topbar-actions"><div class="avatar" aria-label="StudyHub">S</div></div>
+        </header>
+        <section class="page-content">{% block content %}{% endblock %}</section>
+    </main>
+</div>
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

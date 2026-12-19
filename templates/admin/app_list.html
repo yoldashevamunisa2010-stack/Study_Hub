@@ -1,0 +1,44 @@
+﻿{% load i18n %}
+{% if app_list %}
+  {% for app in app_list %}
+    <section class="app-{{ app.app_label }} module{% if app.app_url in request.path|urlencode %} current-app{% endif %}">
+      <table>
+        <caption><a href="{{ app.app_url }}" class="section">
+          {% if app.app_label == "auth" %}Foydalanuvchilar va ruxsatlar
+          {% elif app.app_label == "chat" %}Chat va xabarlar
+          {% elif app.app_label == "courses" %}Kurslar
+          {% elif app.app_label == "library" %}Kutubxona materiallari
+          {% elif app.app_label == "planner" %}O‘quv rejalari
+          {% elif app.app_label == "progress" %}O‘qish faoliyati
+          {% elif app.app_label == "tests" %}Testlar va natijalar
+          {% else %}{{ app.name }}{% endif %}
+        </a></caption>
+        <thead class="visually-hidden"><tr><th scope="col">Bo‘lim</th><th scope="col">Qo‘shish</th><th scope="col">Boshqarish</th></tr></thead>
+        <tbody>
+        {% for model in app.models %}
+          {% with model_name=model.object_name|lower %}
+          <tr class="model-{{ model_name }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+            <th scope="row" id="{{ app.app_label }}-{{ model_name }}">
+              {% if model.admin_url %}<a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                {% if app.app_label == "auth" and model.object_name == "Group" %}Guruhlar
+                {% elif app.app_label == "auth" and model.object_name == "User" %}Foydalanuvchilar
+                {% elif app.app_label == "chat" %}Chat xabarlari
+                {% elif app.app_label == "courses" %}Kurslar
+                {% elif app.app_label == "library" %}Materiallar
+                {% elif app.app_label == "planner" %}Vazifalar
+                {% elif app.app_label == "progress" %}Faollik yozuvlari
+                {% elif app.app_label == "tests" and model.object_name == "QuizAttempt" %}Test natijalari
+                {% elif app.app_label == "tests" %}Testlar
+                {% else %}{{ model.name }}{% endif %}
+              </a>{% else %}{{ model.name }}{% endif %}
+            </th>
+            {% if model.add_url %}<td><a href="{{ model.add_url }}" class="addlink" aria-describedby="{{ app.app_label }}-{{ model_name }}">Qo‘shish</a></td>{% else %}<td></td>{% endif %}
+            {% if model.admin_url and show_changelinks %}<td><a href="{{ model.admin_url }}" class="changelink" aria-describedby="{{ app.app_label }}-{{ model_name }}">{% if model.view_only %}Ko‘rish{% else %}Boshqarish{% endif %}</a></td>{% elif show_changelinks %}<td></td>{% endif %}
+          </tr>
+          {% endwith %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endfor %}
+{% else %}<p>Ko‘rish yoki tahrirlash uchun ruxsatingiz yo‘q.</p>{% endif %}

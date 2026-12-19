@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Kurslar | StudyHub{% endblock %}
+{% block heading %}Kurslar{% endblock %}
+{% block content %}
+<div class="workspace-grid">
+<section class="panel"><h1>Yangi kurs</h1><form method="post">{% csrf_token %}
+<label>Kurs nomi<input name="title" maxlength="160" required placeholder="Masalan, Algebra asoslari"></label>
+<label>Fan<input name="subject" maxlength="100" placeholder="Matematika"></label>
+<label>Tavsif<textarea name="description" rows="3" placeholder="Kurs haqida qisqacha"></textarea></label>
+<button class="primary-btn" type="submit">Kurs qo‘shish</button></form></section>
+<section class="panel"><h1>Kurslarim <span class="count">{{ courses|length }}</span></h1>
+{% for course in courses %}<article class="item-card"><div><h2>{{ course.title }}</h2>{% if course.subject %}<span class="tag">{{ course.subject }}</span>{% endif %}<p>{{ course.description|default:"Tavsif kiritilmagan." }}</p></div><form method="post" action="{% url 'delete_course' course.pk %}">{% csrf_token %}<button class="quiet-btn" type="submit">O‘chirish</button></form></article>{% empty %}<p class="empty-state">Hozircha kurs qo‘shilmagan. Birinchi kursingizni yarating.</p>{% endfor %}
+</section></div>
+{% endblock %}

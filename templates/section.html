@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ section_title }} | StudyHub{% endblock %}
+{% block heading %}{{ section_title }}{% endblock %}
+{% block content %}
+<section class="section-panel">
+    <div class="section-icon" aria-hidden="true">{{ section_icon|safe }}</div>
+    <h1>{{ section_title }}</h1>
+    <p>{{ section_text }}</p>
+    <div class="empty-state">
+        <strong>Hozircha ma’lumot yo‘q</strong>
+        <p>Bu bo‘limga ma’lumotlar qo‘shilganda shu yerda ko‘rinadi.</p>
+    </div>
+</section>
+{% endblock %}

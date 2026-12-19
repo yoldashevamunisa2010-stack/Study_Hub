@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Chat | StudyHub{% endblock %}
+{% block heading %}Chat{% endblock %}
+{% block content %}
+<div class="chat-layout">
+<section class="panel chat-panel"><h1>StudyHub umumiy chati</h1><p class="muted">Bu sahifadagi xabarlarni ushbu loyiha foydalanuvchilari ko‘rishi mumkin.</p>
+<div class="message-list">{% for item in messages reversed %}<article class="message"><strong>{{ item.name }}</strong><p>{{ item.message|linebreaksbr }}</p><small>{{ item.created_at|date:"d.m.Y H:i" }}</small></article>{% empty %}<p class="empty-state">Birinchi xabarni yuboring.</p>{% endfor %}</div>
+<form method="post" class="chat-form">{% csrf_token %}<label>Ismingiz<input name="name" maxlength="40" placeholder="Ism (ixtiyoriy)"></label><label>Xabar<textarea name="message" rows="3" maxlength="1000" required placeholder="Xabaringiz..."></textarea></label><button class="primary-btn" type="submit">Yuborish</button></form>
+</section></div>
+{% endblock %}

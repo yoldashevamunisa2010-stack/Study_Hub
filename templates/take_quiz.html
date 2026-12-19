@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} | StudyHub{% endblock %}
+{% block heading %}Test ishlash{% endblock %}
+{% block content %}
+<section class="panel quiz-panel"><a href="{% url 'tests' %}">← Testlarga qaytish</a><h1>{{ quiz.title }}</h1><p>{{ quiz.description }}</p><h2>{{ quiz.question }}</h2>
+{% if result %}<div class="result-box {% if result.score %}success{% else %}retry{% endif %}">{% if result.score %}To‘g‘ri! Natija: 100%.{% else %}Bu safar xato. To‘g‘ri javob: {{ result.correct|upper }}.{% endif %}</div>{% endif %}
+<form method="post">{% csrf_token %}
+{% for key, value in quiz.get_options %}<label class="choice"><input type="radio" name="answer" value="{{ key }}" required><span>{{ key|upper }}. {{ value }}</span></label>{% endfor %}
+<button class="primary-btn" type="submit">Javobni tekshirish</button></form></section>
+{% endblock %}

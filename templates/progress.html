@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Statistikam | StudyHub{% endblock %}
+{% block heading %}Statistikam{% endblock %}
+{% block content %}
+<section class="stats-grid">
+<div class="stat-card"><span>Kurslar</span><strong>{{ course_count }}</strong></div>
+<div class="stat-card"><span>Materiallar</span><strong>{{ resource_count }}</strong></div>
+<div class="stat-card"><span>Testlar</span><strong>{{ quiz_count }}</strong></div>
+<div class="stat-card"><span>Bajarilgan vazifalar</span><strong>{{ completed_tasks }}</strong></div>
+<div class="stat-card"><span>Test urinishlari</span><strong>{{ attempt_count }}</strong></div>
+<div class="stat-card"><span>O‘rtacha natija</span><strong>{{ average_score }}%</strong></div>
+</section>
+<div class="workspace-grid progress-grid">
+<section class="panel"><h1>So‘nggi testlar</h1>{% for attempt in attempts %}<article class="activity-row"><span>{{ attempt.quiz.title }}</span><strong>{{ attempt.score }}%</strong><small>{{ attempt.created_at|date:"d.m.Y H:i" }}</small></article>{% empty %}<p class="empty-state">Test ishlaganingizdan keyin natijalar shu yerda chiqadi.</p>{% endfor %}</section>
+<section class="panel"><h1>Faoliyat tarixi</h1>{% for activity in recent_activity %}<article class="activity-row"><span>{{ activity.description }}</span><small>{{ activity.created_at|date:"d.m.Y H:i" }}</small></article>{% empty %}<p class="empty-state">Faoliyatingiz hozircha yo‘q.</p>{% endfor %}</section>
+</div>
+{% endblock %}

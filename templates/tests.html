@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Testlar | StudyHub{% endblock %}
+{% block heading %}Testlar{% endblock %}
+{% block content %}
+<div class="workspace-grid">
+<section class="panel"><h1>Test yaratish</h1><p class="muted">Hozircha har bir test bitta savoldan iborat.</p><form method="post">{% csrf_token %}
+<label>Test nomi<input name="title" maxlength="160" required></label>
+<label>Tavsif<input name="description" maxlength="500"></label>
+<label>Savol<input name="question" maxlength="500" required></label>
+<div class="form-two"><label>A javobi<input name="option_a" maxlength="250" required></label><label>B javobi<input name="option_b" maxlength="250" required></label><label>C javobi<input name="option_c" maxlength="250" required></label><label>D javobi<input name="option_d" maxlength="250" required></label></div>
+<label>To‘g‘ri javob<select name="correct_answer"><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></label>
+<button class="primary-btn" type="submit">Testni yaratish</button></form></section>
+<section class="panel"><h1>Mavjud testlar <span class="count">{{ quizzes|length }}</span></h1>
+{% for quiz in quizzes %}<article class="item-card"><div><h2>{{ quiz.title }}</h2><p>{{ quiz.description|default:quiz.question }}</p><a href="{% url 'take_quiz' quiz.pk %}">Testni ishlash →</a></div><form method="post" action="{% url 'delete_quiz' quiz.pk %}">{% csrf_token %}<button class="quiet-btn" type="submit">O‘chirish</button></form></article>{% empty %}<p class="empty-state">Hali test yaratilmagan.</p>{% endfor %}
+</section></div>
+{% endblock %}

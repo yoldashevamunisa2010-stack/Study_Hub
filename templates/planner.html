@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Rejalarim | StudyHub{% endblock %}
+{% block heading %}Rejalarim{% endblock %}
+{% block content %}
+<div class="workspace-grid">
+<section class="panel"><h1>Yangi vazifa</h1><form method="post">{% csrf_token %}
+<label>Vazifa nomi<input name="title" maxlength="200" required placeholder="Masalan, 20 bet o‘qish"></label>
+<label>Muddat<input type="date" name="due_date"></label>
+<button class="primary-btn" type="submit">Rejaga qo‘shish</button></form></section>
+<section class="panel"><h1>Vazifalar <span class="count">{{ tasks|length }}</span></h1>
+{% for task in tasks %}<article class="item-card task-card {% if task.is_done %}is-done{% endif %}"><div><h2>{{ task.title }}</h2><p>{% if task.due_date %}Muddat: {{ task.due_date|date:"d.m.Y" }}{% else %}Muddat belgilanmagan{% endif %}</p></div><div class="button-row"><form method="post" action="{% url 'toggle_task' task.pk %}">{% csrf_token %}<button class="quiet-btn" type="submit">{% if task.is_done %}Qayta ochish{% else %}Bajarildi{% endif %}</button></form><form method="post" action="{% url 'delete_task' task.pk %}">{% csrf_token %}<button class="quiet-btn danger" type="submit">O‘chirish</button></form></div></article>{% empty %}<p class="empty-state">Hozircha rejalashtirilgan vazifa yo‘q.</p>{% endfor %}
+</section></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+{% block title %}StudyHub | O‘qish rejangiz bir joyda{% endblock %}
+{% block content %}
+<section class="welcome-card">
+    <p class="welcome-label">BUGUNGI MAQSAD — KELAJAKDAGI NATIJA</p>
+    <h1>O‘qish rejangiz endi aniqroq.</h1>
+    <p>Kurslaringizni tartiblang, vazifalarni rejalashtiring va o‘sishingizni har kuni kuzating.</p>
+    <a class="hero-action" href="{% url 'planner' %}">Bugungi rejamni ko‘rish <span aria-hidden="true">→</span></a>
+</section>
+<section class="stats-grid">
+    <a class="stat-card" href="{% url 'courses' %}"><span>Kurslar</span><strong>{{ course_count }}</strong></a>
+    <a class="stat-card" href="{% url 'planner' %}"><span>Ochiq rejalar</span><strong>{{ task_count }}</strong></a>
+    <a class="stat-card" href="{% url 'progress' %}"><span>Test urinishlari</span><strong>{{ attempt_count }}</strong></a>
+</section>
+<section class="today-panel">
+    <div class="today-heading"><div><p class="welcome-label">KEYINGI QADAM</p><h2>Yaqin vazifalar</h2></div><a href="{% url 'planner' %}">Barcha rejalar →</a></div>
+    {% for task in upcoming_tasks %}<div class="today-task"><span class="task-dot" aria-hidden="true"></span><div><strong>{{ task.title }}</strong><small>{% if task.due_date %}{{ task.due_date|date:"d.m.Y" }}{% else %}Muddat belgilanmagan{% endif %}</small></div></div>{% empty %}<p class="empty-state">Hozircha yaqin vazifa yo‘q. Reja tuzib, kichik qadamdan boshlang.</p>{% endfor %}
+</section>
+<section class="dashboard-grid">
+    <a class="dashboard-card" href="{% url 'courses' %}"><span class="card-icon">📚</span><h2>Kurslar</h2><p>Kurslaringizni yarating va boshqaring.</p></a>
+    <a class="dashboard-card" href="{% url 'library' %}"><span class="card-icon">📖</span><h2>Kutubxona</h2><p>Foydali materiallarni saqlang.</p></a>
+    <a class="dashboard-card" href="{% url 'tests' %}"><span class="card-icon">✏️</span><h2>Testlar</h2><p>Test tuzing va bilimni tekshiring.</p></a>
+    <a class="dashboard-card" href="{% url 'planner' %}"><span class="card-icon">🗓️</span><h2>Rejalarim</h2><p>Vazifalarni rejalashtirib boring.</p></a>
+    <a class="dashboard-card" href="{% url 'progress' %}"><span class="card-icon">📈</span><h2>Statistikam</h2><p>Faoliyatingiz va natijalaringizni ko‘ring.</p></a>
+    <a class="dashboard-card" href="{% url 'chat' %}"><span class="card-icon">💬</span><h2>Chat</h2><p>Umumiy chatga xabar yuboring.</p></a>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% block title %}Kutubxona | StudyHub{% endblock %}
+{% block heading %}Kutubxona{% endblock %}
+{% block content %}
+<div class="library-intro"><div><span class="eyebrow">BILIMLARINGIZ UCHUN</span><h1>Shaxsiy bilim javoningiz</h1><p>Kerakli maqola, video va manbalarni bir joyda saqlang.</p></div><span class="library-mark" aria-hidden="true">▣</span></div>
+<div class="workspace-grid library-grid">
+<section class="panel library-form-panel"><div class="panel-kicker">YANGI MANBA</div><h2>Material qo‘shish</h2><p class="muted">Keyinroq tez topishingiz uchun foydali manbani saqlab qo‘ying.</p><form method="post">{% csrf_token %}
+<label>Nomi<input name="title" maxlength="160" required placeholder="Masalan, Algebra darsligi"></label>
+<label>Havola <span class="optional-label">ixtiyoriy</span><input type="url" name="url" placeholder="https://..." inputmode="url"></label>
+<label>Qisqacha izoh <span class="optional-label">ixtiyoriy</span><textarea name="description" rows="4" placeholder="Bu material nimasi bilan foydali?"></textarea></label>
+<button class="primary-btn" type="submit"><span aria-hidden="true">＋</span> Materialni saqlash</button></form></section>
+<section class="panel library-list-panel"><div class="library-list-heading"><div><div class="panel-kicker">MENING JAMLANMAM</div><h2>Saqlangan materiallar <span class="count">{{ resources|length }}</span></h2></div><span class="library-total">{{ resources|length }} ta manba</span></div>
+{% if resources %}<label class="search-field"><span aria-hidden="true">⌕</span><input id="resourceSearch" type="search" placeholder="Materiallardan qidirish..." aria-label="Materiallardan qidirish"></label>
+<div class="resource-list">{% for resource in resources %}<article class="resource-card" data-resource-search="{{ resource.title|lower }} {{ resource.description|lower }}">
+<div class="resource-symbol" aria-hidden="true">{% if resource.url %}↗{% else %}▤{% endif %}</div><div class="resource-copy"><h3>{{ resource.title }}</h3><p>{{ resource.description|default:"Izoh qo‘shilmagan" }}</p>{% if resource.url %}<a href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">Manbani ochish <span aria-hidden="true">↗</span></a>{% else %}<span class="resource-no-link">Havola qo‘shilmagan</span>{% endif %}</div>
+<form method="post" action="{% url 'delete_resource' resource.pk %}" onsubmit="return confirm('Ushbu materialni o‘chirasizmi?')">{% csrf_token %}<button class="icon-button" type="submit" aria-label="{{ resource.title }} materialini o‘chirish" title="O‘chirish">×</button></form></article>{% endfor %}</div><p class="empty-state search-empty" hidden>Qidiruv bo‘yicha material topilmadi.</p>
+{% else %}<div class="library-empty"><span aria-hidden="true">▣</span><h3>Javoningiz hozircha bo‘sh</h3><p>Birinchi foydali manbangizni qo‘shing. Video, maqola yoki darslik havolasini saqlashingiz mumkin.</p></div>{% endif %}
+</section></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+﻿{% extends "admin/index.html" %}
+{% load i18n %}
+{% block content %}
+<div class="admin-content-column">
+    <div class="admin-dashboard-intro">
+        <div><p class="admin-eyebrow">STUDYHUB · ADMIN</p><h2>Platforma boshqaruvi</h2><p>Kontent, o‘quv rejalari va foydalanuvchilarni bir joydan tartiblang.</p></div>
+        <a class="admin-site-link" href="/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Saytni ko‘rish</a>
+    </div>
+    <section class="admin-shortcuts" aria-label="Tezkor bo‘limlar">
+        <a class="admin-shortcut shortcut-violet" href="{% url 'admin:courses_course_changelist' %}"><span class="shortcut-icon" aria-hidden="true">▤</span><span><small>TA’LIM</small><strong>Kurslar</strong><em>Kurslarni boshqarish →</em></span></a>
+        <a class="admin-shortcut shortcut-mint" href="{% url 'admin:planner_studytask_changelist' %}"><span class="shortcut-icon" aria-hidden="true">▦</span><span><small>REJALASHTIRISH</small><strong>Vazifalar</strong><em>Rejalarni ko‘rish →</em></span></a>
+        <a class="admin-shortcut shortcut-amber" href="{% url 'admin:tests_quiz_changelist' %}"><span class="shortcut-icon" aria-hidden="true">✓</span><span><small>BAHOLASH</small><strong>Testlar</strong><em>Testlarni boshqarish →</em></span></a>
+        <a class="admin-shortcut shortcut-blue" href="{% url 'admin:library_resource_changelist' %}"><span class="shortcut-icon" aria-hidden="true">▣</span><span><small>MANBALAR</small><strong>Kutubxona</strong><em>Materiallarni ko‘rish →</em></span></a>
+        <a class="admin-shortcut shortcut-rose" href="{% url 'admin:chat_chatmessage_changelist' %}"><span class="shortcut-icon" aria-hidden="true">✉</span><span><small>MULOQOT</small><strong>Chat</strong><em>Xabarlarni ko‘rish →</em></span></a>
+        <a class="admin-shortcut shortcut-slate" href="{% url 'admin:auth_user_changelist' %}"><span class="shortcut-icon" aria-hidden="true">♙</span><span><small>AKKAUNTLAR</small><strong>Foydalanuvchilar</strong><em>Akkauntlarni boshqarish →</em></span></a>
+    </section>
+    <div class="admin-section-heading"><div><h2>Barcha bo‘limlar</h2><p>Ma’lumotlarni ko‘rish, izlash va tahrirlash.</p></div></div>
+    {{ block.super }}
+</div>
+{% endblock %}
